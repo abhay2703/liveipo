@@ -20,6 +20,7 @@ export interface IPO {
   sector: string;
   type: IPOType;
   registrar?: string;
+  gmp?: number;
   leadManagers: string[];
   description?: string;
   objective?: string;

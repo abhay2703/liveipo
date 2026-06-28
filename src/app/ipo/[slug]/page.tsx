@@ -94,6 +94,16 @@ export default function IPODetailPage({
               },
               { label: 'Issue Size', value: ipo.issueSize },
               { label: 'Face Value', value: formatCurrency(ipo.faceValue) },
+              ...(ipo.gmp != null
+                ? [
+                    {
+                      label: 'GMP (Grey Market Premium)',
+                      value: `${ipo.gmp > 0 ? '+' : ''}${formatCurrency(ipo.gmp)} (${ipo.priceBand.max ? ((ipo.gmp / ipo.priceBand.max) * 100).toFixed(1) : 0}%)`,
+                      highlight: true,
+                      positive: ipo.gmp >= 0,
+                    },
+                  ]
+                : []),
               { label: 'Exchange', value: ipo.exchange.join(', ') },
               { label: 'IPO Type', value: ipo.type },
               ...(ipo.listingPrice

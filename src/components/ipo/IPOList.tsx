@@ -3,6 +3,7 @@
 import { useState, useMemo } from 'react';
 import { IPO, IPOStatus, IPOType, Exchange } from '@/lib/types';
 import IPOCard from './IPOCard';
+import IPOTable from './IPOTable';
 
 interface IPOListProps {
   ipos: IPO[];
@@ -11,6 +12,7 @@ interface IPOListProps {
 }
 
 export default function IPOList({ ipos, sectors, years }: IPOListProps) {
+  const [view, setView] = useState<'table' | 'card'>('table');
   const [status, setStatus] = useState<IPOStatus | 'all'>('all');
   const [sector, setSector] = useState('all');
   const [exchange, setExchange] = useState('all');
@@ -61,27 +63,57 @@ export default function IPOList({ ipos, sectors, years }: IPOListProps) {
     <div>
       <div className="bg-white rounded-xl border border-gray-200 p-4 mb-6">
         <div className="flex flex-col gap-4">
-          <div className="relative">
-            <svg
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+          <div className="flex gap-3">
+            <div className="relative flex-1">
+              <svg
+                className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                />
+              </svg>
+              <input
+                type="text"
+                placeholder="Search by company name or sector..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm outline-none"
               />
-            </svg>
-            <input
-              type="text"
-              placeholder="Search by company name or sector..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm outline-none"
-            />
+            </div>
+            <div className="flex border border-gray-300 rounded-lg overflow-hidden flex-shrink-0">
+              <button
+                onClick={() => setView('table')}
+                className={`px-3 py-2 ${
+                  view === 'table'
+                    ? 'bg-blue-600 text-white'
+                    : 'bg-white text-gray-600 hover:bg-gray-50'
+                }`}
+                title="Table view"
+              >
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M3 10h18M3 14h18M3 6h18M3 18h18" />
+                </svg>
+              </button>
+              <button
+                onClick={() => setView('card')}
+                className={`px-3 py-2 border-l border-gray-300 ${
+                  view === 'card'
+                    ? 'bg-blue-600 text-white'
+                    : 'bg-white text-gray-600 hover:bg-gray-50'
+                }`}
+                title="Card view"
+              >
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM14 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zM14 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z" />
+                </svg>
+              </button>
+            </div>
           </div>
 
           <div className="flex flex-wrap gap-3">
@@ -182,11 +214,15 @@ export default function IPOList({ ipos, sectors, years }: IPOListProps) {
           <p className="text-sm text-gray-500 mb-4">
             Showing {filtered.length} of {ipos.length} IPOs
           </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {filtered.map((ipo) => (
-              <IPOCard key={ipo.id} ipo={ipo} />
-            ))}
-          </div>
+          {view === 'table' ? (
+            <IPOTable ipos={filtered} />
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {filtered.map((ipo) => (
+                <IPOCard key={ipo.id} ipo={ipo} />
+              ))}
+            </div>
+          )}
         </>
       )}
     </div>

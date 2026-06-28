@@ -9,6 +9,11 @@ export default function IPOCard({ ipo }: { ipo: IPO }) {
       ? ((ipo.listingPrice - ipo.priceBand.max) / ipo.priceBand.max) * 100
       : null;
 
+  const gmpPercent =
+    ipo.gmp != null && ipo.priceBand.max
+      ? (ipo.gmp / ipo.priceBand.max) * 100
+      : null;
+
   return (
     <Link href={`/ipo/${ipo.slug}`}>
       <div className="bg-white rounded-xl border border-gray-200 p-5 hover:shadow-md hover:border-blue-200 transition-all h-full">
@@ -37,16 +42,37 @@ export default function IPOCard({ ipo }: { ipo: IPO }) {
             </p>
           </div>
           <div>
+            <p className="text-xs text-gray-500">GMP</p>
+            {ipo.gmp != null ? (
+              <p
+                className={`text-sm font-medium ${
+                  ipo.gmp > 0
+                    ? 'text-emerald-600'
+                    : ipo.gmp < 0
+                    ? 'text-red-600'
+                    : 'text-gray-500'
+                }`}
+              >
+                {ipo.gmp > 0 ? '+' : ''}
+                {formatCurrency(ipo.gmp)}
+                {gmpPercent !== null && (
+                  <span className="text-xs ml-0.5 opacity-75">
+                    ({gmpPercent > 0 ? '+' : ''}
+                    {gmpPercent.toFixed(0)}%)
+                  </span>
+                )}
+              </p>
+            ) : (
+              <p className="text-sm text-gray-400">-</p>
+            )}
+          </div>
+          <div>
             <p className="text-xs text-gray-500">Lot Size</p>
             <p className="text-sm font-medium text-gray-900">{ipo.lotSize} Shares</p>
           </div>
           <div>
-            <p className="text-xs text-gray-500">Issue Size</p>
-            <p className="text-sm font-medium text-gray-900">{ipo.issueSize}</p>
-          </div>
-          <div>
             <p className="text-xs text-gray-500">
-              {ipo.status === 'listed' && ipo.listingPrice ? 'Listing Price' : 'Exchange'}
+              {ipo.status === 'listed' && ipo.listingPrice ? 'Listing Price' : 'Issue Size'}
             </p>
             <p className="text-sm font-medium text-gray-900">
               {ipo.status === 'listed' && ipo.listingPrice ? (
@@ -61,7 +87,7 @@ export default function IPOCard({ ipo }: { ipo: IPO }) {
                   )}
                 </span>
               ) : (
-                ipo.exchange.join(', ')
+                ipo.issueSize
               )}
             </p>
           </div>

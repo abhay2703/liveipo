@@ -22,72 +22,36 @@ export default function Highlights({ ipos }: HighlightsProps) {
     .slice(0, 3);
 
   const sections = [
-    {
-      title: 'Opening Today',
-      items: openingToday,
-      emptyText: 'No IPOs opening today',
-      icon: (
-        <svg className="w-4 h-4 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
-        </svg>
-      ),
-    },
-    {
-      title: 'Closing Today',
-      items: closingToday,
-      emptyText: 'No IPOs closing today',
-      icon: (
-        <svg className="w-4 h-4 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-      ),
-    },
-    {
-      title: 'Listing Today',
-      items: listingToday,
-      emptyText: 'No IPOs listing today',
-      icon: (
-        <svg className="w-4 h-4 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-        </svg>
-      ),
-    },
-    {
-      title: 'Recently Listed',
-      items: recentlyListed,
-      emptyText: 'No recent listings',
-      icon: (
-        <svg className="w-4 h-4 text-purple-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-        </svg>
-      ),
-    },
+    { title: 'Opening Today', items: openingToday, dot: 'bg-emerald-400' },
+    { title: 'Closing Today', items: closingToday, dot: 'bg-red-400' },
+    { title: 'Listing Today', items: listingToday, dot: 'bg-blue-400' },
+    { title: 'Recently Listed', items: recentlyListed, dot: 'bg-purple-400' },
   ];
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
       {sections.map((section) => (
         <div
           key={section.title}
-          className="bg-white rounded-xl border border-gray-200 p-4"
+          className="bg-white rounded-lg border border-gray-200 px-3 py-2.5"
         >
-          <div className="flex items-center gap-2 mb-3">
-            {section.icon}
-            <h3 className="font-semibold text-gray-900 text-sm">
+          <div className="flex items-center gap-1.5 mb-1.5">
+            <span className={`w-1.5 h-1.5 rounded-full ${section.dot}`} />
+            <h3 className="font-medium text-gray-700 text-xs">
               {section.title}
             </h3>
           </div>
           {section.items.length === 0 ? (
-            <p className="text-xs text-gray-400 py-2">{section.emptyText}</p>
+            <p className="text-[11px] text-gray-400 py-0.5">None today</p>
           ) : (
-            <ul className="space-y-1">
+            <ul className="space-y-0.5">
               {section.items.map((ipo) => (
                 <li key={ipo.id}>
                   <Link
                     href={`/ipo/${ipo.slug}`}
-                    className="flex items-center justify-between hover:bg-gray-50 rounded-lg p-2 -mx-2"
+                    className="flex items-center justify-between hover:bg-gray-50 rounded py-1 px-1 -mx-1"
                   >
-                    <span className="text-sm text-gray-700 truncate mr-2">
+                    <span className="text-xs text-gray-700 truncate mr-2">
                       {ipo.companyName}
                     </span>
                     <StatusBadge status={ipo.status} />
