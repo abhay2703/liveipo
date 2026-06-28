@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next';
 import { getAllIPOs } from '@/lib/data';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://liveipo.in';
+  const baseUrl = 'https://abhay2703.github.io/liveipo';
   const ipos = getAllIPOs();
 
   return [

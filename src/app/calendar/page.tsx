@@ -10,8 +10,6 @@ export const metadata: Metadata = {
     'View upcoming IPO opening dates, closing dates, and listing dates for Indian IPOs in a timeline view.',
 };
 
-export const revalidate = 86400;
-
 export default function CalendarPage() {
   const ipos = getAllIPOs();
 

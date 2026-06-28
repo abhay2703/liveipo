@@ -4,8 +4,6 @@ import Highlights from '@/components/dashboard/Highlights';
 import IPOList from '@/components/ipo/IPOList';
 import Disclaimer from '@/components/ui/Disclaimer';
 
-export const revalidate = 86400;
-
 export default function HomePage() {
   const ipos = getAllIPOs();
   const sectors = getSectors();

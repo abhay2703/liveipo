@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: 'standalone',
+  output: 'export',
+  basePath: '/liveipo',
+  trailingSlash: true,
 };
 
 export default nextConfig;

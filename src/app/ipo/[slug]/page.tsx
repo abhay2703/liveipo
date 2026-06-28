@@ -6,8 +6,6 @@ import StatusBadge from '@/components/ipo/StatusBadge';
 import IPOTimeline from '@/components/ipo/IPOTimeline';
 import type { Metadata } from 'next';
 
-export const revalidate = 86400;
-
 export async function generateStaticParams() {
   return getAllIPOs().map((ipo) => ({ slug: ipo.slug }));
 }
